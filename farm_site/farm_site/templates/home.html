@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Farm</title>
+</head>
+<body>
+    <h1>Welcome to My Farm</h1>
+
+    {% for item in items %}
+        <div>
+            <h2>{{ item.name }} ({{ item.category }})</h2>
+            <p>{{ item.description }}</p>
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.name }}" width="200">
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No items found.</p>
+    {% endfor %}
+
+</body>
+</html>
